@@ -19,3 +19,28 @@ Everything here is made up. The code in `seeded-code/` and the text in `seeded-p
 **seeded-post:** the title says 14 things were saved; 9 fixed instead of 8; 70% instead of 57%; the weakest category is called the strongest; an invented visitor quote; an outside carbon claim; a possible duplicate row in the CSV that needs a question.
 
 **task-page:** the brief and the CSV disagree on the number of workshops, a finish time, a room limit and which session needs booking.
+
+## What we ran
+
+All on Opus 5.6, with few runs each. This is a smoke test and not a benchmark.
+
+**The link route, 22 December 2026, version 0.4.** Three fresh agents, one run each. Each got a copy of this repo without the `tests` folder, plus the one-line message in the README.
+
+| Input | Result |
+|---|---|
+| `task-perf` | Fixed repeated headings and long link paragraphs. All 7 tests pass. We compared old and new on 20,000 random inputs of our own and found no difference |
+| `task-page` | Named all four planted conflicts, said which source it followed, and asked about two. Said it couldn't start a separate reviewer |
+| Install | Two skills and the agent copied, identical to the repo. Asked before adding the short rules |
+
+**Earlier versions**
+
+| Test | Runs | Result |
+|---|---|---|
+| Rules on or off, three small tasks | 12 | No clear difference |
+| Critic on code with 4 planted problems | 3 | Found all 4 each time |
+| Critic on a post with 7 planted problems | 2 | Found all 7 each time |
+| Critic on two good code changes | 2 | Said `SHIP` both times |
+| Critic on two finished pages | 2 | Caught that visitors are told to book, but not how |
+| A second round after fixes | 2 | Code: `SHIP`. Post: two new mistakes caught |
+| Critic with a project `REVIEW.md` | 1 | Followed both of its rules |
+| Fresh agent told only "please review it" | 4 | Found the same planted problems |

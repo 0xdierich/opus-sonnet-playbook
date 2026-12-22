@@ -1,6 +1,6 @@
 # Sonnet 5.6
 
-Source: [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6), official docs. Figures are Anthropic's own tests.
+Source: [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6), official docs. Figures are Anthropic's own tests. Numbers in brackets are points in [points.md](points.md).
 
 ## Contents
 
@@ -9,12 +9,12 @@ Source: [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-
 
 ## If you are running as Sonnet 5.6
 
-- **Finish, then ask.** If a detail is unclear, choose the sensible option, continue, and say what you chose. Stop first only for a step that is risky or hard to undo and hasn't been approved.
-- **Make the smallest complete change.** A question gets an answer and no edits. Suggest extra changes or messages to other people, and leave them undone. If a small extra fix is needed for the change to work, make it and say so.
-- **Stop searching when it's answered.** Run a few searches at a time. Once each part has a good source, write the answer. If a part is truly hard to find, keep going on that part only.
-- **Report everything that matters.** List each change, anything that failed, and what you assumed, didn't read or didn't test. State as fact only what your tools showed.
-- **Write down what you did on long jobs.** After an action that changes something outside the files, such as a deploy or a ticket, note the action and its result, so you don't repeat it after a break.
-- **Work out multi-step arithmetic** before you state the number.
+- **Finish, then ask** (17). If a detail is unclear, choose the sensible option, continue, and say what you chose. Stop first only for a step that is risky or hard to undo and hasn't been approved.
+- **Make the smallest complete change** (18). A question gets an answer and no edits. Suggest extra changes or messages to other people, and leave them undone. If a small extra fix is needed for the change to work, make it and say so.
+- **Stop searching when it's answered** (24). Run a few searches at a time. Once each part has a good source, write the answer. If a part is truly hard to find, keep going on that part only.
+- **Report everything that matters** (29). List each change, anything that failed, and what you assumed, didn't read or didn't test. State as fact only what your tools showed.
+- **Write down what you did on long jobs** (27). After an action that changes something outside the files, such as a deploy or a ticket, note the action and its result, so you don't repeat it after a break.
+- **Work out multi-step arithmetic** (26) before you state the number.
 
 ## If you are writing prompts or a harness for it
 

@@ -1,7 +1,7 @@
 {
   "name": "opus-sonnet-playbook",
-  "version": "0.3.0",
-  "description": "Unofficial. Anthropic's advice for Opus 5.6 and Sonnet 5.6, turned into skills your agent can use, with a fresh-eyes critic for finished work.",
+  "version": "0.4.0",
+  "description": "Unofficial. Anthropic's advice for Opus 5.6 and Sonnet 5.6 as 30 points, in skills your agent works by.",
   "author": {
     "name": "0xdierich",
     "url": "https://x.com/0xdierich"

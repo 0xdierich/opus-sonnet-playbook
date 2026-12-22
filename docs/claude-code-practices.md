@@ -43,17 +43,16 @@ From [How the Claude Code team thinks about verification](https://claude.dev/blo
 - Fix a flaky test or delete it and say why. Don't add a sleep or a retry.
 - Turn misses that repeat into a rule, and prune old rules.
 
-## What this repo took from them
+## Where these ended up in the 30 points
 
-| Idea | Where |
+| Idea | Point |
 |---|---|
-| A fresh reviewer, separate from the maker | `/picky-review` |
-| File, line or output as evidence, with a cap on findings | Rubric |
-| Problems that were already there don't count against the change | Rubric |
-| End-to-end, round-trip and old-against-new checks | Code rubric, `/playbook` |
-| No weakening tests or review rules to pass | Both skills |
-| Your own `REVIEW.md` comes before my rubric | `/picky-review` |
-| Suggest a rule when a problem will come back | `/picky-review` |
+| Cut old rules, keep what Claude can't see | [3](../skills/playbook/references/points.md#3-clear-out-old-rules) |
+| Deny rules for what you can't take back | [4](../skills/playbook/references/points.md#4-block-what-you-cant-undo) |
+| End-to-end and old-against-new checks | [21](../skills/playbook/references/points.md#21-run-the-real-thing) |
+| No editing the check, a person after three rounds | [22](../skills/playbook/references/points.md#22-never-bend-the-check) |
+| A fresh reviewer, separate from the maker | [28](../skills/playbook/references/points.md#28-get-a-fresh-critic-for-work-people-will-see) |
+| Turn repeat misses into rules | [30](../skills/playbook/references/points.md#30-turn-repeat-mistakes-into-rules) |
 
 **One place where I chose differently.** The Claude Code team tunes one reviewer whose later rounds build on earlier ones. Here each round starts clean and stops at two. That suits a one-off page, post or script. On a long-lived codebase with many pull requests, their way probably fits better.
 
