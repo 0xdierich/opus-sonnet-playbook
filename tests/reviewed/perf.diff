@@ -1,0 +1,108 @@
+diff --git a/mdlite/convert.py b/mdlite/convert.py
+index 4df10c8..ca91916 100644
+--- a/mdlite/convert.py
++++ b/mdlite/convert.py
+@@ -2,18 +2,50 @@
+ import html
+ import re
+ 
+-LINK = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
++BRACKET = re.compile(r"[\[\]]")
++TARGET = re.compile(r"\(([^()\s]+)\)")
+ BOLD = re.compile(r"\*\*(.+?)\*\*")
+ CODE = re.compile(r"`([^`]+)`")
+ 
+ 
+ def _links(text):
+-    while True:
+-        m = LINK.search(text)
+-        if not m:
+-            return text
+-        a = '<a href="%s">%s</a>' % (m.group(2), m.group(1))
+-        text = text[: m.start()] + a + text[m.end():]
++    """Replace links in one left-to-right pass, innermost first."""
++    out = []
++    opens = []  # (index in out, offset in that piece) of each "[" that may start a label
++    pos = 0
++    for m in BRACKET.finditer(text):
++        i = m.start()
++        if i < pos:  # inside the URL of a link already handled
++            continue
++        if i > pos:
++            out.append(text[pos:i])
++        pos = i + 1
++        if m.group() == "[":
++            opens.append((len(out), 0))
++            out.append("[")
++            continue
++        target = TARGET.match(text, pos) if opens else None
++        if not target or opens[-1] == (len(out) - 1, 0) and out[-1] == "[":
++            # Not a link (or an empty label). Labels can't contain "]", so
++            # no earlier "[" can start one either.
++            opens.clear()
++            out.append("]")
++            continue
++        index, offset = opens.pop()
++        url = target.group(1)
++        piece = out[index]
++        before = piece[:offset] + '<a href="'
++        out[index] = before + url + '">' + piece[offset + 1:]
++        out.append("</a>")
++        pos = target.end()
++        # Brackets in the URL can still pair up with later text.
++        for b in BRACKET.finditer(url):
++            if b.group() == "[":
++                opens.append((index, len(before) + b.start()))
++            else:
++                opens.clear()
++    out.append(text[pos:])
++    return "".join(out)
+ 
+ 
+ def _inline(text):
+@@ -24,17 +56,19 @@ def _inline(text):
+ 
+ 
+ def _slug(title, used):
++    # used maps each slug taken so far to the last number tried as its suffix.
+     base = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+-    slug, n = base, 1
++    slug, n = base, used.get(base, 1)
+     while slug in used:
+         n += 1
+         slug = "%s-%d" % (base, n)
+-    used.append(slug)
++    used[base] = n
++    used.setdefault(slug, 1)
+     return slug
+ 
+ 
+ def convert(source):
+-    out, para, used = [], [], []
++    out, para, used = [], [], {}
+ 
+     def flush():
+         if para:
+diff --git a/tests/test_convert.py b/tests/test_convert.py
+index 1e414c3..d70a875 100644
+--- a/tests/test_convert.py
++++ b/tests/test_convert.py
+@@ -28,3 +28,18 @@ def test_repeated_headings():
+ 
+ def test_heading_level():
+     assert convert("### Deep") == '<h3 id="deep">Deep</h3>'
++
++
++def test_repeated_heading_skips_taken_id():
++    out = convert("# Hi\n# Hi 2\n# Hi\n# Hi 2\n# Hi")
++    ids = [part.split('"')[0] for part in out.split('id="')[1:]]
++    assert ids == ["hi", "hi-2", "hi-3", "hi-2-2", "hi-4"]
++
++
++def test_things_that_are_not_links():
++    for text in ("[](1)", "[a] (1)", "[a](b c)", "[a]b](1)", "a]("):
++        assert convert(text) == "<p>%s</p>" % text
++
++
++def test_bracket_in_url_can_open_a_label():
++    assert convert("[a]([b)](c)") == '<p><a href="<a href="c">b">a</a></a></p>'

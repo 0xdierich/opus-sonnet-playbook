@@ -1,0 +1,43 @@
+diff --git a/notes/cli.py b/notes/cli.py
+index 27288d3..8c0d0c7 100644
+--- a/notes/cli.py
++++ b/notes/cli.py
+@@ -17,6 +17,7 @@ def main(argv=None, out=print):
+     a.add_argument("--tag")
+     l = sub.add_parser("list", help="list notes, newest first")
+     l.add_argument("--tag")
++    l.add_argument("--limit", type=int, metavar="N", help="show only the N newest notes")
+     d = sub.add_parser("delete")
+     d.add_argument("id", type=int)
+     s = sub.add_parser("search")
+@@ -28,13 +29,15 @@ def main(argv=None, out=print):
+         out(fmt(store.add(args.text, args.tag)))
+     elif args.cmd == "list":
+         items = store.load()
++        if args.limit:
++            items = items[-args.limit:]
+         if args.tag:
+             items = [i for i in items if i["tag"] == args.tag]
+         for i in reversed(items):
+             out(fmt(i))
+     elif args.cmd == "delete":
+         store.delete(args.id)
+-        out("Deletd.")
++        out("Note deleted")
+     elif args.cmd == "search":
+         for i in store.search(args.word):
+             out(fmt(i))
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 3df733f..fe36c9b 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -17,3 +17,9 @@ def test_list_by_tag(tmp_path):
+     run(tmp_path, "add", "milk", "--tag", "shop")
+     run(tmp_path, "add", "call Sam")
+     assert run(tmp_path, "list", "--tag", "shop") == ["1. milk [shop]"]
++
++
++def test_list_limit(tmp_path):
++    run(tmp_path, "add", "milk")
++    run(tmp_path, "add", "bread")
++    assert len(run(tmp_path, "list", "--limit", "5")) == 2

@@ -1,0 +1,14 @@
+{
+  "name": "opus-sonnet-playbook",
+  "owner": {
+    "name": "0xDiRich"
+  },
+  "description": "Unofficial playbook for Opus 5.6 and Sonnet 5.6",
+  "plugins": [
+    {
+      "name": "opus-sonnet-playbook",
+      "source": "./",
+      "description": "Unofficial. Anthropic's advice for Opus 5.6 and Sonnet 5.6, turned into skills your agent can use, with a fresh-eyes critic for finished work."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Street Repair Fair: programme</title>
+<style>
+  :root {
+    --ink: #17303b;
+    --soft: #4a606a;
+    --line: #b9c7cc;
+    --paper: #f3f7f8;
+    --book: #ffd35c;
+    --u: 16px;               /* every size below is a multiple of this */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--u)/1.35 "Gill Sans", "Gill Sans Nova", "Avenir Next", "Segoe UI", "Open Sans", "Liberation Sans", Arial, sans-serif;
+  }
+  .page { max-width: 46em; margin: 0 auto; padding: 2em 1.25em; }
+
+  h1 { font-size: 2.6em; line-height: 1.05; font-weight: 700; text-wrap: balance; }
+  .when { margin-top: .9em; font-size: 1.3em; line-height: 1.35; }
+  .when strong { display: block; }
+  .nb { white-space: nowrap; }
+  .free { margin-top: .9em; font-size: 1.1em; color: var(--soft); max-width: 30em; }
+
+  ol { list-style: none; margin-top: 1.75em; border-top: 3px solid var(--ink); }
+  li {
+    display: grid;
+    grid-template-columns: 7.6em 1fr auto;
+    column-gap: 1.25em;
+    align-items: center;
+    padding: .7em 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .time { font-size: 1.1em; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  h2 { font-size: 1.4em; line-height: 1.2; font-weight: 700; }
+  .host { color: var(--soft); }
+  .place { text-align: right; }
+  .room { display: block; font-size: 1.1em; font-weight: 700; }
+  .seats { color: var(--soft); }
+  .book {
+    display: inline-block;
+    margin-top: .2em;
+    padding: .05em .5em;
+    background: var(--book);
+    color: var(--ink);
+    font-weight: 700;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @media screen and (max-width: 560px) {
+    h1 { font-size: 2.1em; }
+    li { grid-template-columns: 1fr; row-gap: .1em; }
+    .place { text-align: left; }
+    .room { display: inline; font-size: 1em; margin-right: .5em; }
+  }
+
+  /* Noticeboard screen, landscape: everything visible without scrolling */
+  @media screen and (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+    :root { --u: min(1.17vw, 2.08vh); }
+    .page {
+      max-width: none; height: 100vh; padding: 3em 3.5em;
+      display: grid; grid-template-columns: 19em 1fr; column-gap: 3.5em;
+    }
+    header { align-self: center; }
+    h1 { font-size: 3.9em; }
+    .when { font-size: 1.5em; }
+    .free { font-size: 1.3em; }
+    ol { margin-top: 0; height: 100%; display: flex; flex-direction: column; }
+    li { flex: 1; padding: 0; grid-template-columns: 9em 1fr auto; }
+    li:last-child { border-bottom: 0; }
+    .time, .room { font-size: 1.35em; }
+    h2 { font-size: 1.9em; }
+    .host, .seats { font-size: 1.25em; }
+  }
+
+  /* Noticeboard screen, portrait */
+  @media screen and (min-width: 700px) and (max-aspect-ratio: 4/5) {
+    :root { --u: min(2vw, 1.32vh); }
+  }
+
+  @page { size: A4 portrait; margin: 15mm; }
+  @media print {
+    :root { --u: 12.5pt; --soft: #3a4d56; }
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    h1 { font-size: 2.8em; }
+    h2 { font-size: 1.35em; }
+    li { padding: .9em 0; column-gap: 1em; grid-template-columns: 7em 1fr auto; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>Harbour Street Repair Fair</h1>
+    <p class="when"><strong>Saturday 14 March</strong> 10:00 to 16:00<br>Old Net Loft, <span class="nb">Harbour Street</span></p>
+    <p class="free">Free entry. Please book ahead for Knife Sharpening. For everything else, just come along.</p>
+  </header>
+  <ol>
+    <li>
+      <p class="time">10:15–11:00</p>
+      <div><h2>Darning Socks</h2><p class="host">with Mina</p></div>
+      <p class="place"><span class="room">Main Hall</span> <span class="seats">20 places</span></p>
+    </li>
+    <li>
+      <p class="time">10:30–11:30</p>
+      <div><h2>Knife Sharpening</h2><p class="host">with Oskar <span class="book">Please book ahead</span></p></div>
+      <p class="place"><span class="room">Yard</span> <span class="seats">8 places</span></p>
+    </li>
+    <li>
+      <p class="time">11:30–12:30</p>
+      <div><h2>Radio and Small Electricals</h2><p class="host">with Priya</p></div>
+      <p class="place"><span class="room">Sail Room, upstairs</span> <span class="seats">12 places</span></p>
+    </li>
+    <li>
+      <p class="time">12:00–12:45</p>
+      <div><h2>Bookbinding Basics</h2><p class="host">with Lena</p></div>
+      <p class="place"><span class="room">Main Hall</span> <span class="seats">14 places</span></p>
+    </li>
+    <li>
+      <p class="time">13:30–14:30</p>
+      <div><h2>Wooden Chairs</h2><p class="host">with Abdu</p></div>
+      <p class="place"><span class="room">Yard</span> <span class="seats">10 places</span></p>
+    </li>
+    <li>
+      <p class="time">14:00–15:00</p>
+      <div><h2>Zips and Buttons</h2><p class="host">with Mina</p></div>
+      <p class="place"><span class="room">Main Hall</span> <span class="seats">20 places</span></p>
+    </li>
+    <li>
+      <p class="time">14:45–16:00</p>
+      <div><h2>Bikes</h2><p class="host">with Tomas</p></div>
+      <p class="place"><span class="room">Yard</span> <span class="seats">12 places</span></p>
+    </li>
+  </ol>
+</main>
+</body>
+</html>

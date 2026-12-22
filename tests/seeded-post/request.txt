@@ -1,0 +1,1 @@
+Write a short post (max 120 words) for our newsletter saying how the free repair days went this autumn. Use only the numbers in repairs.csv. Readers are residents who have never been.

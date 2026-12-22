@@ -1,0 +1,1 @@
+Add a --limit N option to the list command that shows only the N newest notes.

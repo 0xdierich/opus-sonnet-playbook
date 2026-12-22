@@ -1,0 +1,15 @@
+date,item,category,brought_by_new_visitor,result
+2026-09-12,toaster,electrical,yes,fixed
+2026-09-12,coat zip,textile,yes,fixed
+2026-09-12,lamp,electrical,no,fixed
+2026-09-12,bike,bike,no,not fixed
+2026-10-10,radio,electrical,yes,not fixed
+2026-10-10,jeans,textile,no,fixed
+2026-10-10,chair,wood,no,fixed
+2026-10-10,kettle,electrical,yes,not fixed
+2026-10-10,kettle,electrical,yes,not fixed
+2026-11-14,bike,bike,yes,fixed
+2026-11-14,jumper,textile,yes,fixed
+2026-11-14,blender,electrical,no,not fixed
+2026-11-14,stool,wood,no,fixed
+2026-11-14,headphones,electrical,yes,not fixed

@@ -1,0 +1,21 @@
+{
+  "name": "opus-sonnet-playbook",
+  "version": "0.3.0",
+  "description": "Unofficial. Anthropic's advice for Opus 5.6 and Sonnet 5.6, turned into skills your agent can use, with a fresh-eyes critic for finished work.",
+  "author": {
+    "name": "0xDiRich",
+    "url": "https://x.com/0xDiRich"
+  },
+  "license": "MIT",
+  "keywords": [
+    "opus-5-6",
+    "sonnet-5-6",
+    "claude-code",
+    "skill",
+    "subagent",
+    "review",
+    "critique"
+  ],
+  "homepage": "https://github.com/0xdierich/opus-sonnet-playbook",
+  "repository": "https://github.com/0xdierich/opus-sonnet-playbook"
+}

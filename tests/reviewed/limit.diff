@@ -1,0 +1,81 @@
+diff --git a/README.md b/README.md
+index 0ee855a..27b7747 100644
+--- a/README.md
++++ b/README.md
+@@ -4,6 +4,7 @@ A tiny notes CLI.
+ 
+     python -m notes.cli add "milk" --tag shop
+     python -m notes.cli list --tag shop
++    python -m notes.cli list --limit 5
+     python -m notes.cli search milk
+ 
+ Run the tests with `python -m pytest`.
+diff --git a/notes/cli.py b/notes/cli.py
+index 27288d3..6a0ce17 100644
+--- a/notes/cli.py
++++ b/notes/cli.py
+@@ -8,6 +8,13 @@ def fmt(item):
+     return f"{item['id']}. {item['text']}{tag}"
+ 
+ 
++def positive_int(value):
++    n = int(value)
++    if n < 1:
++        raise argparse.ArgumentTypeError("must be at least 1")
++    return n
++
++
+ def main(argv=None, out=print):
+     p = argparse.ArgumentParser(prog="notes")
+     p.add_argument("--file", default="notes.json")
+@@ -17,6 +24,7 @@ def main(argv=None, out=print):
+     a.add_argument("--tag")
+     l = sub.add_parser("list", help="list notes, newest first")
+     l.add_argument("--tag")
++    l.add_argument("--limit", type=positive_int, metavar="N", help="show only the N newest notes")
+     d = sub.add_parser("delete")
+     d.add_argument("id", type=int)
+     s = sub.add_parser("search")
+@@ -30,6 +38,8 @@ def main(argv=None, out=print):
+         items = store.load()
+         if args.tag:
+             items = [i for i in items if i["tag"] == args.tag]
++        if args.limit:
++            items = items[-args.limit:]
+         for i in reversed(items):
+             out(fmt(i))
+     elif args.cmd == "delete":
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 3df733f..5097611 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -1,3 +1,5 @@
++import pytest
++
+ from notes.cli import main
+ 
+ 
+@@ -17,3 +19,23 @@ def test_list_by_tag(tmp_path):
+     run(tmp_path, "add", "milk", "--tag", "shop")
+     run(tmp_path, "add", "call Sam")
+     assert run(tmp_path, "list", "--tag", "shop") == ["1. milk [shop]"]
++
++
++def test_list_limit_shows_newest(tmp_path):
++    for text in ("a", "b", "c"):
++        run(tmp_path, "add", text)
++    assert run(tmp_path, "list", "--limit", "2") == ["3. c", "2. b"]
++    assert run(tmp_path, "list", "--limit", "9") == ["3. c", "2. b", "1. a"]
++
++
++def test_list_limit_applies_after_tag(tmp_path):
++    run(tmp_path, "add", "milk", "--tag", "shop")
++    run(tmp_path, "add", "bread", "--tag", "shop")
++    run(tmp_path, "add", "call Sam")
++    assert run(tmp_path, "list", "--tag", "shop", "--limit", "1") == ["2. bread [shop]"]
++
++
++@pytest.mark.parametrize("n", ["0", "-1", "x"])
++def test_list_limit_rejects_invalid(tmp_path, n):
++    with pytest.raises(SystemExit):
++        run(tmp_path, "list", "--limit", n)
