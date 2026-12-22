@@ -1,6 +1,6 @@
 # Sonnet 5.6
 
-Source: [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6), official docs. Figures are Anthropic's own tests. Numbers in brackets are points in [points.md](points.md).
+Source: [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6), official docs. Figures are Anthropic's own tests. Numbers in brackets are rules in [rules.md](rules.md).
 
 ## Contents
 

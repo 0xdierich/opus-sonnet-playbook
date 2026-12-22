@@ -1,12 +1,12 @@
 ---
 name: playbook
-description: Applies Anthropic's working advice for Opus 5.6 and Sonnet 5.6 as 30 numbered points covering the success check, scope, questions, testing, research, review and the final report. Use when starting a multi-step build, bug fix, refactor, performance job, migration, research task, redesign or change request, when the user hands over sketches or screenshots, when they say Claude over-tests, asks too much, drifts out of scope or stops too early, or when they ask how to get more out of Opus or Sonnet. Skip for one-line edits.
-argument-hint: "[the job, or a question about the points]"
+description: Applies Anthropic's working advice for Opus 5.6 and Sonnet 5.6 as 30 numbered rules covering the success check, scope, questions, testing, research, review and the final report. Use when starting a multi-step build, bug fix, refactor, performance job, migration, research task, redesign or change request, when the user hands over sketches or screenshots, when they say Claude over-tests, asks too much, drifts out of scope or stops too early, or when they ask how to get more out of Opus or Sonnet. Skip for one-line edits.
+argument-hint: "[the job, or a question about the rules]"
 ---
 
 # Playbook
 
-Numbers in brackets are points in [references/points.md](references/points.md). Open that file only if the user asks about a point, wants the list or asks how to work better with Claude.
+Numbers in brackets are rules in [references/rules.md](references/rules.md). Open that file only if the user asks about one, wants the list or asks how to work better with Claude.
 
 **Read one more file now, for the model you're running as:**
 

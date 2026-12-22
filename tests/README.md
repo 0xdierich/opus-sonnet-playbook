@@ -28,10 +28,11 @@ All on Opus 5.6, with few runs each. This is a smoke test and not a benchmark.
 
 | Input | Result |
 |---|---|
-| `task-perf` | Fixed repeated headings and long link paragraphs. All 7 tests pass. We compared old and new on 20,000 random inputs of our own and found no difference |
+| `task-perf` | Fixed repeated headings and long link paragraphs. The agent measured 9.66 to 0.05 seconds on 2,000 repeated headings. All 7 tests pass. We compared old and new on 20,000 random inputs of our own and found no difference |
 | `task-page` | Named all four planted conflicts, said which source it followed, and asked about two. Said it couldn't start a separate reviewer |
 | Install from a local copy | Two skills and the agent copied, identical to the repo. Asked before adding the short rules |
-| Install from the GitHub link | The same. Claude Code then listed both commands and the critic |
+| Install from the GitHub link | The same. Claude Code 2.1.355 then listed both commands and the critic |
+| Install as a plugin, from GitHub | Worked in a clean Claude Code 2.1.355, with the one-line command and with the marketplace added first |
 | `task-limit`, with the installed skill | Correct with tags, large, zero and negative limits. All 16 tests pass: the 11 that were there, unchanged, and 5 new ones. Reported a typo and an id bug, and left both alone |
 
 **Earlier versions**

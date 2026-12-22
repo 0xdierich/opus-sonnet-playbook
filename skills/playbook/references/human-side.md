@@ -2,7 +2,7 @@
 
 Mention one of these only when it affects the job in hand, in one line.
 
-| Point | When it matters | Suggest |
+| Rule | When it matters | Suggest |
 |---|---|---|
 | 1 Model | The job doesn't fit the model that's running | Opus 5.6 for long, open or visual work. Sonnet 5.6 for well-scoped fixes, data and documents. Fable 5.2 for leading many agents or days of unattended work |
 | 2 Effort | The result is too thin, or a quick job is too slow | Medium is the default. Low for work they check themselves. One level up only after there is a check |

@@ -1,4 +1,4 @@
-# The 30 points
+# The 30 rules
 
 Read from Anthropic's own articles and docs on 22 December 2026 and restated in new words.
 

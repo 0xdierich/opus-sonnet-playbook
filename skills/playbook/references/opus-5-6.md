@@ -1,6 +1,6 @@
 # If you are running as Opus 5.6
 
-Sources: [guide](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) and [prompting docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6). Numbers in brackets are points in [points.md](points.md).
+Sources: [guide](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) and [prompting docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6). Numbers in brackets are rules in [rules.md](rules.md).
 
 - **Stop checking once it passes** (19). You tend to verify more than the job needs. Rerun a passing check only if code it covers has changed. Benchmark, or compare old with new, only when speed or equivalence is the goal.
 - **Keep slow commands short** (23). Split long test runs into independent parts and run them in one call. Never drop a check or overload the machine to save time.
