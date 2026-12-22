@@ -157,4 +157,4 @@ Everything here restates these in new words. Read the originals, they're good.
 
 **Similar projects:** [critique-loop](https://github.com/jarfa/critique-loop), [adversarial-review](https://github.com/ng/adversarial-review) and [metareview](https://github.com/dsifry/metareview) go deeper on code and process. Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills) has a doubt-driven development skill.
 
-Made by [0xDiRich](https://x.com/0xDiRich). [MIT licence](LICENSE).
+Made by [0xdierich](https://x.com/0xdierich). [MIT licence](LICENSE).
