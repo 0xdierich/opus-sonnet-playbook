@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.png" alt="Opus 5.6 and Sonnet 5.6 Playbook. 30 rules, made by 0xdierich, based on Anthropic's guides. A coach's diagram with one mark for each rule." width="100%"><br>
+  <img src="assets/cover.png" alt="Opus 5.6 and Sonnet 5.6 Playbook. 30 rules, based on Anthropic's official guides, by @0xdierich. A coach's diagram with one mark for each rule." width="100%"><br>
   <sub>One mark for each rule. ○ is yours, ✕ is your agent's, ● is shared.</sub>
 </p>
 
