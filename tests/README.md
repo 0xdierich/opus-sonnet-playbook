@@ -24,13 +24,15 @@ Everything here is made up. The code in `seeded-code/` and the text in `seeded-p
 
 All on Opus 5.6, with few runs each. This is a smoke test and not a benchmark.
 
-**The link route, 22 December 2026, version 0.4.** Three fresh agents, one run each. Each got a copy of this repo without the `tests` folder, plus the one-line message in the README.
+**The link route, 22 December 2026, version 0.4.** Five fresh agents, one run each. The first three got a copy of this repo without the `tests` folder, plus the one-line message in the README.
 
 | Input | Result |
 |---|---|
 | `task-perf` | Fixed repeated headings and long link paragraphs. All 7 tests pass. We compared old and new on 20,000 random inputs of our own and found no difference |
 | `task-page` | Named all four planted conflicts, said which source it followed, and asked about two. Said it couldn't start a separate reviewer |
-| Install | Two skills and the agent copied, identical to the repo. Asked before adding the short rules |
+| Install from a local copy | Two skills and the agent copied, identical to the repo. Asked before adding the short rules |
+| Install from the GitHub link | The same. Claude Code then listed both commands and the critic |
+| `task-limit`, with the installed skill | Correct with tags, large, zero and negative limits. All 16 tests pass: the 11 that were there, unchanged, and 5 new ones. Reported a typo and an id bug, and left both alone |
 
 **Earlier versions**
 

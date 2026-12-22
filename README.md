@@ -133,17 +133,18 @@ cause. Every test must still pass. Show me the time before and after.
 
 ## What we tested
 
-We gave the repo and one line to fresh agents running Opus 5.6, with no other help. The repo was still private, so they read a local copy in place of the link.
+We gave the repo and one line to fresh agents running Opus 5.6, with no other help. The first two read a local copy of the repo in place of the link.
 
 | Message | What happened |
 |---|---|
 | "Read it and work by it", slow document converter | Read the rules and the Opus file, then took a baseline and fixed two causes. A document with 2,000 repeated headings went from 9.7 to 0.05 seconds. Tests unchanged and passing, and the same output on random input when we checked it ourselves |
 | "Read it and work by it", a programme for a fair | Named all four places where the brief and the spreadsheet disagree (point 9), said which it followed, and asked about the two it couldn't settle |
-| "Install it" | Copied the right files, showed the short rules and asked before touching `CLAUDE.md` |
+| "Install it", from this GitHub link | Cloned the repo, copied the right files, showed the short rules and asked before touching `CLAUDE.md` |
+| `/playbook`, add a `--limit` option | Handed the installed skill, it ran the tag filter before the limit, tested the edge cases, and listed two other bugs without touching them |
 
 **That shows agents find the points and follow them. It doesn't show that results get better.** Nobody ran the same jobs without the playbook this time. In an earlier version we did, with 12 small runs, and saw no clear difference. The points may matter more on long, messy jobs. We haven't shown that.
 
-**Not tested:** Sonnet 5.6, long jobs, 3D and animation, fetching the files from GitHub, and typing `/playbook` or `/picky-review` in a signed-in Claude Code. The plugin does install and list its parts in Claude Code 2.1.355. [Everything we ran, with inputs](tests/).
+**Not tested:** Sonnet 5.6, long jobs, 3D and animation, and a full `/playbook` or `/picky-review` run typed into a signed-in Claude Code. Both ways of installing work in Claude Code 2.1.355, which lists the two commands and the critic. [Everything we ran, with inputs](tests/).
 
 ## Good to know
 
